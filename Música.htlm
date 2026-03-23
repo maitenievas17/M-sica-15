@@ -1,0 +1,90 @@
+<div style="text-align:center; margin-top:40px; position:relative;">
+
+<audio id="musica" loop>
+  <source src="https://drive.google.com/uc?export=download&id=11PV8XtR5R8H9uYzWuWW9N7viv1u7C8Bx" type="audio/mpeg">
+</audio>
+
+<button onclick="activarMusica(event)" class="boton-musica">
+✨ Activá el sonido y viví la experiencia ✨
+</button>
+
+<div id="destellos"></div>
+
+</div>
+
+<style>
+.boton-musica {
+  padding: 20px 35px;
+  font-size: 18px;
+  border-radius: 40px;
+  border: 2px solid silver;
+  background: linear-gradient(45deg, #b30000, #ff1a1a);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255,255,255,0.6);
+  animation: latido 1.8s infinite, brillo 2s infinite alternate;
+  transition: transform 0.3s ease;
+}
+
+.boton-musica:hover {
+  transform: scale(1.1);
+}
+
+@keyframes latido {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes brillo {
+  from { box-shadow: 0 0 10px rgba(255,255,255,0.5); }
+  to { box-shadow: 0 0 30px rgba(255,255,255,1); }
+}
+
+/* Destellos */
+.sparkle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  animation: explotar 1s ease-out forwards;
+}
+
+@keyframes explotar {
+  from {
+    opacity: 1;
+    transform: scale(1) translate(0,0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2) translate(var(--x), var(--y));
+  }
+}
+</style>
+
+<script>
+function activarMusica(e) {
+  var audio = document.getElementById("musica");
+  audio.play();
+
+  // crear destellos
+  for (let i = 0; i < 12; i++) {
+    let sparkle = document.createElement("div");
+    sparkle.className = "sparkle";
+
+    let x = (Math.random() - 0.5) * 200 + "px";
+    let y = (Math.random() - 0.5) * 200 + "px";
+
+    sparkle.style.setProperty('--x', x);
+    sparkle.style.setProperty('--y', y);
+
+    sparkle.style.left = e.clientX + "px";
+    sparkle.style.top = e.clientY + "px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 1000);
+  }
+}
+</script>
